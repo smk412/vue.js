@@ -3,16 +3,18 @@
 <template>
   <div id="myDIV" class="header">
     <h2>My To Do List</h2>
-    <input type="text" v-model="title" placeholder="Title..." />
-    <button v-on:click="add()" class="addBtn">Add</span>
+    <input type="text" id="myInput" placeholder="Title..." />
+    <span onclick="newElement()" class="addBtn">Add</span>
   </div>
 
   <ul id="myUL">
-    <li v-for="todo in todos" 
-    v-bind:class="{checked: todo.complete}"
-    v-on:click = "todoCompleted(todo.no)">
+    <li
+      v-for="todo in todos"
+      v-bind:class="{ checked: todo.complete }"
+      v-on:click="todoCompleted(todo.no)"
+    >
       {{ todo.task }}
-    <span class="close" v-on:click="delTodo(todo.no)">X</span>
+      <span class="close" v-on:click="delTodo(todo.no)">X</span>
     </li>
   </ul>
 </template>
@@ -20,28 +22,28 @@
 <script setup>
 import { ref, reactive } from "vue";
 const todos = reactive([
-  { no : 1, task : 'Hit the gym', complete: false },
-  { no : 2, task : 'Py bills', complete: true },
-  { no : 3, task : 'Meet George', complete: false },
-  { no : 4, task : 'Buy eggs', complete: false },
-  { no : 5, task : 'Read a book', complete: false },
-  { no : 6, task : 'Organize office', complete: false },
+  { no: 1, task: "Hit the gym", complete: false },
+  { no: 2, task: "Py bills", complete: true },
+  { no: 3, task: "Meet George", complete: false },
+  { no: 4, task: "Buy eggs", complete: false },
+  { no: 5, task: "Read a book", complete: false },
+  { no: 6, task: "Organize office", complete: false },
 ]);
 // todo 완료여부 처리 => li 태그의 calss 속성 값 제어
 const todoCompleted = (selectedNo) => {
-  todos.forEach(todo => {
-    if(todo.no == selectedNo) {
+  todos.forEach((todo) => {
+    if (todo.no == selectedNo) {
       todo.complete = !todo.complete;
     }
   });
-}
+};
 
 // todo 삭제 함수 => 배열의 데이터를 삭제
 const delTodo = (selectedNo) => {
   // 특정 조건을 만족하는 데이터의 인덱스 반환
   let delIdx = todos.findIndex((todo) => todo.no == selectedNo);
   todos.splice(delIdx, 1);
-}
+};
 </script>
 <style scoped>
 * {
