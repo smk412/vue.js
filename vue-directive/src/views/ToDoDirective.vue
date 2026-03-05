@@ -3,8 +3,8 @@
 <template>
   <div id="myDIV" class="header">
     <h2>My To Do List</h2>
-    <input type="text" id="myInput" placeholder="Title..." />
-    <span onclick="newElement()" class="addBtn">Add</span>
+    <input type="text" id="myInput" v-model="newTask" placeholder="Title..." />
+    <span v-on:click="newElement()" class="addBtn">Add</span>
   </div>
 
   <ul id="myUL">
@@ -14,7 +14,7 @@
       v-on:click="todoCompleted(todo.no)"
     >
       {{ todo.task }}
-      <span class="close" v-on:click="delTodo(todo.no)">X</span>
+      <span class="close" v-on:click.stop="delTodo(todo.no)">X</span>
     </li>
   </ul>
 </template>
@@ -44,6 +44,27 @@ const delTodo = (selectedNo) => {
   let delIdx = todos.findIndex((todo) => todo.no == selectedNo);
   todos.splice(delIdx, 1);
 };
+
+// input 에 사용하는 변수
+const newTask = ref("");
+
+// <span> 태그에 연결된 이벤트 핸들러
+const newElement = () => {
+  // {no: 1, task: "Hit the gym", complete: false },
+
+  let lastTodo = todos[todos.length - 1];
+  let newNo = lastTodo.no + 1;
+
+  let newTodo = {
+    no: newNo,
+    task: newTask.value,
+    complete: false,6
+  };
+  todos.push(newTodo);
+};
+
+// input 태그 초기화
+newTask.value = "";
 </script>
 <style scoped>
 * {

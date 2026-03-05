@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <ul></ul>
+    <script>
+      const server = `https://jsonplaceholder.typicode.com/posts`;
+
+      // 전체조회
+      fetch(server)
+        .then((resp) => resp.json())
+        .then((data) => {
+          console.log("전체조회 data", data);
+        });
+
+      // 단건조회
+      fetch(server + "/1")
+        .then((resp) => resp.json())
+        .then((data) => {
+          console.log("단건조회 data", data);
+        });
+
+      // 등록
+      fetch(server, {
+        method: "post",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          userId: "1",
+          title: "Test_Title",
+          body: "Test_Body",
+        }),
+      })
+        .then((resp) => resp.json)
+        .then((data) => {
+          console.log("등록 data", data);
+        });
+
+      // 수정
+      fetch(server + "/1", {
+        method: "put",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          id: "101",
+          title: "Update_Title",
+          body: "Update_Body",
+          userId: "1",
+        }),
+      })
+        .then((resp) => resp.json)
+        .then((data) => {
+          console.log("수정 data", data);
+        });
+
+      // 삭제
+      fetch(server + "/1", {
+        method: "delete",
+      })
+        .then((resp) => resp.json)
+        .then((data) => {
+          console.log("삭제 data", data);
+        });
+    </script>
+  </body>
+</html>
