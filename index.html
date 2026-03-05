@@ -8,31 +8,32 @@
   <body>
     <ul></ul>
     <script>
-      const server = `https://jsonplaceholder.typicode.com/posts`;
+      const server = `https://jsonplaceholder.typicode.com`;
 
       // 전체조회
-      fetch(server)
+      fetch(`${server}/posts`)
         .then((resp) => resp.json())
         .then((data) => {
           console.log("전체조회 data", data);
         });
 
       // 단건조회
-      fetch(server + "/1")
+      fetch(`${server}/posts/${id}`)
         .then((resp) => resp.json())
         .then((data) => {
           console.log("단건조회 data", data);
         });
 
+      const newPost = {
+        userId: "1",
+        title: "Test_Title",
+        body: "Test_Body",
+      };
       // 등록
-      fetch(server, {
+      fetch(`${server}`, {
         method: "post",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          userId: "1",
-          title: "Test_Title",
-          body: "Test_Body",
-        }),
+        body: JSON.stringify(newPost),
       })
         .then((resp) => resp.json)
         .then((data) => {
@@ -40,7 +41,7 @@
         });
 
       // 수정
-      fetch(server + "/1", {
+      fetch(`${server}/posts/${id}`, {
         method: "put",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -53,16 +54,18 @@
         .then((resp) => resp.json)
         .then((data) => {
           console.log("수정 data", data);
-        });
+        })
+        .catch((err) => console.log(err));
 
       // 삭제
-      fetch(server + "/1", {
+      fetch(`${server}/posts/${id}`, {
         method: "delete",
       })
         .then((resp) => resp.json)
         .then((data) => {
           console.log("삭제 data", data);
-        });
+        })
+        .catch((err) => console.log(err));
     </script>
   </body>
 </html>
